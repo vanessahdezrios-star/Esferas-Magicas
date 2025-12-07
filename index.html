@@ -1,0 +1,683 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>Esferas Mágicas VR</title>
+    <link rel="icon" type="image/png" href="./assets/icon.png">
+</head>
+<body>
+
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+ <script src="./font/PWJoyeuxNoel_Medium.js"></script>
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/VRButton": "./js/VRButton.js" 
+        }
+} 
+</script>
+
+<script type="module">  
+// Mandar llamar a la librería 
+import * as THREE from 'three';  
+import { VRButton } from 'three/VRButton'; 
+ import {TextGeometry} from "./js/TextGeometry.js";
+    import {FontLoader} from "./js/FontLoader.js";
+//   import {OrbitControls} from 'three/OrbitControls'; 
+//  console.log(OrbitControls); 
+// Renderer - Realiza una conexión entre el código y el canvas 
+var renderer = new THREE.WebGLRenderer({canvas: 
+document.getElementById('myCanvas'),antialias: true}); 
+renderer.setPixelRatio(window.decivePixelRatio); 
+renderer.setSize(window.innerWidth, window.innerHeight); 
+renderer.setClearColor(0x85929E); 
+renderer.xr.enabled = 
+true;///////////////////////////////////////////////////////////// Añadir estas Dos lineas 
+renderer.xr.setReferenceSpaceType( 'local' 
+);/////////////////////////////////////////// Para habilitar el VR 
+document.body.appendChild( renderer.domElement 
+);///////////////////////////////////////// Añadir estas Dos lineas 
+document.body.appendChild( VRButton.createButton( renderer ) 
+);/////////////////////////// PAra habilitar el boton en el navegador 
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+  // Settings de la cámara 
+//  camera.position.set(0, 4, -25); 
+camera.position.set(0, 0, 50); 
+// Añadiendo los OrbitControls 
+// var controls = new OrbitControls(camera, renderer.domElement); 
+// controls.enableDamping = true; 
+// controls.dampingFactor = 0.05;
+
+
+    //-------------------------------OBJETOS IMPORTADOS DESDE UN JS-------------------------------------------
+    import Arbol from "./assets/arbol.js";
+    import Casa from "./assets/casa.js";
+    import Casaroja from "./assets/casar.js";
+    import Casaverde from "./assets/casaver.js";
+    import Casaazul from "./assets/casaa.js";
+    import Casaamarilla from "./assets/casaama.js";
+    import Casamorada from "./assets/casamor.js";
+    import Iglesia from "./assets/iglesia.js";
+    import MuñecoNieve  from "./assets/muñeco.js";
+    import Faro  from "./assets/faro.js";
+    import Pista  from "./assets/pista.js";
+    import Rueda  from "./assets/rueda.js";
+    import Vias  from "./assets/vias.js";
+    import Tren  from "./assets/tren.js";
+    import Sillon  from "./assets/sillon.js";
+    import Chimenea  from "./assets/chimenea.js";
+    
+
+
+
+//----ESTO ES PARA CREAR EL CANVAS Y QUE FUNCIONE
+// Evento para redimensionar el canvas
+// Sizes: Objeto donde se toman los tamaños interiores 'inner' de la ventana.
+const sizes = {
+width: window.innerWidth,
+height: window.innerHeight,
+};
+// Tomando el 'canvas' mediante el id 'myCanvas' del HTML para cambiar sus dimensiones
+const canvas = document.getElementById('myCanvas');
+// Evento que se ejecutará al redimensionar 'resize' nuestra ventana
+window.addEventListener('resize', () => {
+// Actualizando los valores del objeto 'sizes' con las medidas internas de la ventana
+sizes.width = window.innerWidth;
+sizes.height = window.innerHeight;
+// Actualización de los valores en la cámara como la relación-aspecto y la
+//matriz de proyección.
+camera.aspect = sizes.width / sizes.height;
+camera.updateProjectionMatrix();
+// Aplicando al render el nuevo tamaño del 'viewport'
+renderer.setSize(sizes.width, sizes.height);
+});
+
+
+//-------------------------------ESPACIO PARA COLOCAR LOS OBJETOS-------------------------------------------
+
+
+//LUCES
+// ----- LUZ INTERIOR CASA -----
+var luzcasa = new THREE.AmbientLight(0xFFF2C9, 1, 50); 
+luzcasa.position.set(0,10, 0); 
+scene.add(luzcasa);
+
+//------------------------ESCENA PRINCIPAL--------------------------------------------
+
+//PAREDES 
+var box5 = new THREE.BoxGeometry(2, 100, 200);
+var texpared = new THREE.TextureLoader().load("./assets/pared.jpg");
+var matpared = new THREE.MeshLambertMaterial({ map: texpared});
+var pared1 = new THREE.Mesh(box5,  matpared);
+pared1.position.set(-70, 0, 0);
+scene.add(pared1);
+
+var pared2 = new THREE.Mesh(box5,  matpared);
+pared2.position.set(70, 0, 0);
+scene.add(pared2);
+
+var pared3 = new THREE.Mesh(box5,  matpared);
+pared3.position.set(0, 0, -70);
+pared3.rotation.set(0,1.57,0)
+scene.add(pared3);
+
+var pared4 = new THREE.Mesh(box5,  matpared);
+pared4.position.set(0, 0, 90);
+pared4.rotation.set(0,1.57,0)
+scene.add(pared4);
+
+var box6 = new THREE.BoxGeometry(200, 0.2, 200);
+var texturetecho= new THREE.TextureLoader().load("./assets/techo.jpg");
+var mattecho = new THREE.MeshLambertMaterial({ map: texturetecho });
+var techo = new THREE.Mesh(box6, mattecho);
+techo.position.set(0,50, 0);
+scene.add(techo);
+
+//----BACKGROUND----
+var loader= new THREE.TextureLoader();
+var bgTexture=loader.load('./assets/background.jpg');
+scene.background= bgTexture;
+
+//----TÍTULO DEL PROYECTO----
+var loader = new FontLoader();
+
+var font1= loader.parse(fontJSON);
+var geo1_1= new TextGeometry('ESFERAS MAGICAS', {
+    font: font1,
+    size: 10,
+    height: 0.3,
+});
+geo1_1.center();
+
+var mat1= new THREE.MeshLambertMaterial({ 
+    color: 0xF5FF21,
+    emissive: 0xEB1A1A,
+});
+
+var title=new THREE.Mesh(geo1_1,mat1);
+scene.add(title);
+title.position.set(0,34,-50);
+
+//-----MESA PARA LAS BOLAS DE CRISTAL----
+
+// TABLA
+var box1 = new THREE.BoxGeometry(60, 2, 20);
+var texpiso = new THREE.TextureLoader().load("./assets/mad.jpg");
+var matpiso = new THREE.MeshLambertMaterial({ map: texpiso});
+var repisa = new THREE.Mesh(box1, matpiso);
+repisa.position.set(0, -3, 0);
+scene.add(repisa);
+
+
+// PATA 1 
+var box2 = new THREE.BoxGeometry(2, 20, 20);
+var pata1 = new THREE.Mesh(box2,  matpiso);
+pata1.position.set(-29, -12, 0);
+scene.add(pata1);
+
+
+// PATA 2 
+var box3 = new THREE.BoxGeometry(2, 20, 20);
+var pata2 = new THREE.Mesh(box3,  matpiso);
+pata2.position.set(29, -12, 0);
+scene.add(pata2);
+
+//ALFOMBRA
+
+var box4 = new THREE.BoxGeometry(200, 0.2, 200);
+var texturetapete= new THREE.TextureLoader().load("./assets/tapete.jpg");
+var mattapete = new THREE.MeshLambertMaterial({ map: texturetapete });
+var alfombra = new THREE.Mesh(box4, mattapete);
+alfombra.position.set(0, -22, 0);
+scene.add(alfombra);
+
+//SILLÓN
+var sillon1= Sillon({x:0, y:-17, z:-22});
+sillon1.scale.set(9,5,5);
+scene.add(sillon1);
+
+//ARBOL DE NAVIDAD
+var arbolprin= Arbol({x:-35, y:-24, z:70});
+arbolprin.scale.set(1.7,2,1.7);
+scene.add(arbolprin);
+
+//CHIMENEA
+var chim= Chimenea({x:50, y:-18, z:70});
+chim.scale.set(1.5,2,1);
+chim.rotation.set(0,-2.09,0);
+scene.add(chim);
+//-------------------------------BOLA DE CRISTAL 1 "VILLA NAVIDEÑA"------------------------------------------------ 
+
+//SUELO
+var cir1 = new THREE.CircleGeometry(25, 64);
+var texturenieve = new THREE.TextureLoader().load("./assets/nieve.jpg");
+var matnieve = new THREE.MeshLambertMaterial({ map: texturenieve });
+var piso = new THREE.Mesh(cir1, matnieve);
+piso.rotation.x = -1.57;
+piso.scale.set(3,3,2);
+piso.position.set(0, 0, 0);
+//scene.add(piso);
+
+//BASE BOLA DE CRISTAL
+var cyl1 = new THREE.CylinderGeometry(75, 75, 25, 32);
+var matcafe = new THREE.MeshLambertMaterial({ 
+    color: 0x734E47 ,side: THREE.DoubleSide });
+var base = new THREE.Mesh(cyl1, matcafe);
+base.position.set(0, -13, 0);
+//scene.add(base);
+
+//BOLA DE CRISTAL
+var sph1 =  new THREE.SphereGeometry(75, 64, 64, 0, 6.2832, 0, 1.5708)
+var matcristal = new THREE.MeshLambertMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.3,
+    side: THREE.DoubleSide
+});
+var bolacristal = new THREE.Mesh(sph1, matcristal);
+bolacristal.position.set(0,-0.45,0); 
+//scene.add(bolacristal);
+
+//ARBOL DE NAVIDAD
+var arbol= Arbol({x:0, y:0, z:7});
+arbol.scale.set(1,1.4,1);
+//scene.add(arbol);
+
+//LUZ ARBOL DE NAVIDAD
+var light2 = new THREE.PointLight(0xfff000, 10, 30);
+light2.position.set(0, 22, 0);
+//scene.add(light2);
+
+//CASAS
+
+var casa= Casa({x:-10, y:0, z:50});
+casa.scale.set(1.2,1.2,1.2);
+casa.rotation.y =-3.3;
+//scene.add(casa);
+
+var casaroja= Casaroja({x:40, y:0, z:-35});
+casaroja.scale.set(1.2,1.2,1.2);
+casaroja.rotation.y =-0.8;
+//scene.add(casaroja);
+
+var casaverde = Casaverde({x:-53, y:0, z:18});
+casaverde.rotation.y =1.57;
+//scene.add(casaverde);
+
+var casaazul = Casaazul({x:55, y:0, z:3});
+casaazul.rotation.y = -1.6;
+//scene.add(casaazul);
+
+var casaamarilla = Casaamarilla({x:-45, y:0, z:-28});
+casaamarilla.rotation.y =0.8;
+//scene.add(casaamarilla);
+
+var casamorada = Casamorada({x:40, y:0, z:40});
+casamorada.rotation.y =-2.3;
+//scene.add(casamorada);
+
+//IGLESIA
+var iglesia= Iglesia({x:-5, y:0, z:-48});
+iglesia.scale.set(1.2,1.2,1.2);
+//scene.add(iglesia);
+
+//MUÑECOS DE NIEVE
+var muñeco1= MuñecoNieve({x:-24, y:0, z:-32});
+muñeco1.scale.set(0.7,0.7,0.7);
+muñeco1.rotation.y =0.5;
+//scene.add(muñeco1);
+
+var muñeco2= MuñecoNieve({x:15, y:0, z:-35});
+muñeco2.scale.set(0.7,0.7,0.7);
+muñeco2.rotation.y =-0.5;
+//scene.add(muñeco2);
+
+var muñeco3= MuñecoNieve({x:42, y:0, z:21});
+muñeco3.scale.set(0.7,0.7,0.7);
+muñeco3.rotation.y =-1.78;
+//scene.add(muñeco3);
+
+
+//FAROS DE LUZ
+var faro1= Faro({x:-35, y:0, z:6});
+faro1.scale.set(0.7,0.7,0.7);
+//scene.add(faro1);
+
+var faro2= Faro({x:-16, y:0, z:54});
+faro2.scale.set(0.7,0.7,0.7);
+//scene.add(faro2);
+
+var faro3= Faro({x:50, y:0, z:65});
+faro3.scale.set(0.7,0.7,0.7);
+//scene.add(faro3);
+
+var faro4= Faro({x:80, y:0, z:-6});
+faro4.scale.set(0.7,0.7,0.7);
+//scene.add(faro4);
+
+var bola1 = new THREE.Group();
+    bola1.add(piso,base,bolacristal,arbol,casa,casaroja,casaamarilla,casaazul,casamorada,casaverde,iglesia,muñeco1,muñeco2,muñeco3,faro1,faro2,faro3,faro4);
+    bola1.position.set(-20,0,0);
+    bola1.scale.set(0.1,0.1,0.1);
+    scene.add(bola1);
+
+//TÍTULO 
+var geo1= new TextGeometry('Villa Fantasia', {
+    font: font1,
+    size: 1,
+    height: 0.3,
+});
+geo1.center();
+
+var text1=new THREE.Mesh(geo1,mat1);
+scene.add(text1);
+text1.position.set(-18,-0.9,7.5);
+
+//----PARTÍCULAS DE NIEVE----
+
+//  partículas 
+const particleCount1 = 200; 
+const particlesGeometry1 = new THREE.BufferGeometry();
+const positions1 = [];
+const centerX1=-19;
+const centerZ1= 2;
+
+for (let i = 0; i < particleCount1; i++) {
+    //const x = (Math.random() - 0.5) * 300; // ancho
+    const y = Math.random() * 3;     // altura
+    //const z = (Math.random() - 0.5) * 300;// profundidad
+    const randomRadius= Math.random() *8.2;
+    const x = centerX1+ randomRadius * Math.cos(randomRadius);
+    const z = centerZ1+ randomRadius * Math.sin(randomRadius);
+    positions1.push(x,y,z);
+    
+}
+
+particlesGeometry1.setAttribute('position', new THREE.Float32BufferAttribute(positions1, 3));
+
+// Material para que los puntos se vean como nieve
+const particlesMaterial = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.25,     // tamaño de cada punto
+    transparent: true
+});
+
+// Crear el sistema de partículas
+const particles1 = new THREE.Points(particlesGeometry1, particlesMaterial);
+scene.add(particles1);
+
+// Animación para que caigan como nieve
+function animateSnow1() {
+    const positions = particlesGeometry1.attributes.position.array;
+    for (let i = 0; i < positions.length; i += 3) {
+        //positions[i + 1] -= 0.7; // bajar en Y
+        positions[i + 1] -= .009; // bajar en Y
+        if (positions[i + 1] < 0) {
+            //positions[i + 1] = Math.random() * 50 + 10; // reiniciar arriba
+            positions[i + 1] = Math.random() * 5; // reiniciar arriba
+        }
+    }
+    particlesGeometry1.attributes.position.needsUpdate = true;
+}
+
+
+//-------------------------------FIN BOLA DE CRISTAL 1 "VILLA NAVIDEÑA"-----------------------------------------------
+
+
+//-------------------------------BOLA DE CRISTAL 2 "ATRACCIONES  NAVIDEÑAS"------------------------------------------------ 
+
+//----SUELO----
+var cir1_1 = new THREE.CircleGeometry(25, 64);
+var texturenieve = new THREE.TextureLoader().load("./assets/nieve.jpg");
+var matnieve = new THREE.MeshLambertMaterial({ map: texturenieve });
+var piso1_1 = new THREE.Mesh(cir1_1, matnieve);
+piso1_1.rotation.x = -1.57;
+piso1_1.scale.set(3,3,2);
+piso1_1.position.set(0, 0, 0);
+//scene.add(piso1_1);
+
+//-----BASE BOLA DE CRISTAL----
+var cyl1_1 = new THREE.CylinderGeometry(75, 75, 25, 32);
+var matcafe = new THREE.MeshLambertMaterial({ 
+    color: 0x734E47 ,side: THREE.DoubleSide });
+var base1_1 = new THREE.Mesh(cyl1_1, matcafe);
+base1_1.position.set(0, -13, 0);
+//scene.add(base1_1);
+
+//----BOLA DE CRISTAL----
+var sph1_1 =  new THREE.SphereGeometry(75, 64, 64, 0, 6.2832, 0, 1.5708)
+var matcristal = new THREE.MeshLambertMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.3,
+    side: THREE.DoubleSide
+});
+var bolacristal1_1 = new THREE.Mesh(sph1_1, matcristal);
+bolacristal1_1.position.set(0,-0.45, 0); 
+//scene.add(bolacristal1_1);
+
+//PISTA DE PATINAJE
+var pistapa= Pista({x:0, y:0, z:25});
+pistapa.scale.set(0.9,0.9,0.9);
+//scene.add(pistapa);
+
+//RUEDA DE LA FORTUNA
+var ruedafortuna= Rueda({x:0, y:0, z:-34});
+ruedafortuna.scale.set(1.3,1.3,1.3);
+//scene.add(ruedafortuna);
+
+//ARBOL DE NAVIDAD
+var arbol1= Arbol({x:0, y:2, z:26});
+arbol1.scale.set(0.7,1.2,0.7);
+//scene.add(arbol1);
+
+//MUÑECOS NAVIDAD
+var muñeco1_1= MuñecoNieve({x:-55, y:0, z:-20});
+muñeco1_1.scale.set(1,1,1);
+muñeco1_1.rotation.y =0.5;
+//scene.add(muñeco1_1);
+
+var muñeco1_2= MuñecoNieve({x:55, y:0, z:-20});
+muñeco1_2.scale.set(1,1,1);
+muñeco1_2.rotation.y =-0.5;
+//scene.add(muñeco1_2);
+
+//FAROS
+var faro5= Faro({x:83, y:0, z:30});
+faro5.scale.set(0.7,0.7,0.7);
+//scene.add(faro5);
+
+var faro6= Faro({x:-32, y:0, z:30});
+faro6.scale.set(0.7,0.7,0.7);
+//scene.add(faro6);
+
+var bola2 = new THREE.Group();
+    bola2.add(piso1_1,base1_1,bolacristal1_1,pistapa,arbol1,muñeco1_1,muñeco1_2,faro5,faro6,ruedafortuna);
+    bola2.position.set(0,0,0);
+    bola2.scale.set(0.1,0.1,0.1);
+    scene.add(bola2);
+
+//TÍTULO 
+var geo2= new TextGeometry('Aventura Nevada', {
+    font: font1,
+    size: 1,
+    height: 0.3,
+});
+geo2.center();
+
+var text2=new THREE.Mesh(geo2,mat1);
+scene.add(text2);
+text2.position.set(0,-0.9,7.5);
+
+//----PARTÍCULAS DE NIEVE----
+
+//  partículas 
+const particleCount2 = 200; 
+const particlesGeometry2 = new THREE.BufferGeometry();
+const positions2 = [];
+const centerX2=-0.5;
+const centerZ2= 0;
+
+for (let i = 0; i < particleCount2; i++) {
+    //const x = (Math.random() - 0.5) * 300; // ancho
+    const y = Math.random() * 3;     // altura
+    //const z = (Math.random() - 0.5) * 300;// profundidad
+    const randomRadius= Math.random() *8.5;
+    const x = centerX2+ randomRadius * Math.cos(randomRadius);
+    const z = centerZ2+ randomRadius * Math.sin(randomRadius);
+    positions2.push(x,y,z);
+    
+}
+
+particlesGeometry2.setAttribute('position', new THREE.Float32BufferAttribute(positions2, 3));
+
+// Material para que los puntos se vean como nieve
+const particlesMaterial2 = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.25,     // tamaño de cada punto
+    transparent: true
+});
+// Crear el sistema de partículas
+const particles2= new THREE.Points(particlesGeometry2, particlesMaterial2);
+scene.add(particles2);
+
+// Animación para que caigan como nieve
+function animateSnow2() {
+    const positions = particlesGeometry2.attributes.position.array;
+    for (let i = 0; i < positions.length; i += 3) {
+        //positions[i + 1] -= 0.7; // bajar en Y
+        positions[i + 1] -= .009; // bajar en Y
+        if (positions[i + 1] < 0) {
+            //positions[i + 1] = Math.random() * 50 + 10; // reiniciar arriba
+            positions[i + 1] = Math.random() * 5; // reiniciar arriba
+        }
+    }
+    particlesGeometry2.attributes.position.needsUpdate = true;
+}
+
+//-------------------------------FIN BOLA DE CRISTAL 2 "ATRACCIONES  NAVIDEÑAS"------------------------------------------------ 
+
+//-------------------------------BOLA DE CRISTAL 3 "TRENECITO"----------------------------------------------------------------- 
+
+//SUELO
+var cir1_2 = new THREE.CircleGeometry(25, 64);
+var texturenieve = new THREE.TextureLoader().load("./assets/nieve.jpg");
+var matnieve = new THREE.MeshLambertMaterial({ map: texturenieve });
+var piso1_2 = new THREE.Mesh(cir1_2, matnieve);
+piso1_2.rotation.x = -1.57;
+piso1_2.scale.set(3,3,2);
+piso1_2.position.set(0, 0, 0);
+scene.add(piso1_2);
+
+//BASE BOLA DE CRISTAL
+var cyl1_2 = new THREE.CylinderGeometry(75, 75, 25, 32);
+var matcafe = new THREE.MeshLambertMaterial({ 
+    color: 0x734E47 ,side: THREE.DoubleSide });
+var base1_2 = new THREE.Mesh(cyl1_2, matcafe);
+base1_2.position.set(0, -13, 0);
+scene.add(base1_2);
+
+//BOLA DE CRISTAL
+var sph1_2 =  new THREE.SphereGeometry(75, 64, 64, 0, 6.2832, 0, 1.5708)
+var matcristal = new THREE.MeshLambertMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.3,
+    side: THREE.DoubleSide
+});
+var bolacristal1_2 = new THREE.Mesh(sph1_2, matcristal);
+bolacristal1_2.position.set(0,-0.45, 0); 
+scene.add(bolacristal1_2);
+
+//ARBOL DE NAVIDAD
+var arbol2= Arbol({x:0, y:0, z:14});
+arbol2.scale.set(2,2,2);
+scene.add(arbol2);
+
+//VIAS DEL TREN
+var viast= Vias({x:0, y:0, z:0});
+viast.scale.set(1,1.2,1);
+scene.add(viast);
+
+//TREN
+var trenecito= Tren({x:0, y:0, z:63});
+trenecito.scale.set(1,1.2,1);
+scene.add(trenecito);
+
+//FAROS
+var faro7= Faro({x:0, y:0, z:-20});
+faro7.scale.set(0.7,0.7,0.7);
+scene.add(faro7);
+
+var faro8= Faro({x:55, y:0, z:-20});
+faro8.scale.set(0.7,0.7,0.7);
+scene.add(faro8);
+
+//MUÑECOS
+var muñeco1_3= MuñecoNieve({x:35, y:0, z:20});
+muñeco1_3.scale.set(1,1,1);
+muñeco1_3.rotation.y =-0.5;
+scene.add(muñeco1_3);
+
+var muñeco1_4= MuñecoNieve({x:-35, y:0, z:20});
+muñeco1_4.scale.set(1,1,1);
+muñeco1_4.rotation.y =0.5;
+scene.add(muñeco1_4);
+
+var bola3 = new THREE.Group();
+    bola3.add(piso1_2,base1_2,bolacristal1_2,faro7,faro8,muñeco1_3,muñeco1_4,arbol2,viast,trenecito);
+    bola3.position.set(20,0,0);
+    bola3.scale.set(0.1,0.1,0.1);
+    scene.add(bola3);
+
+//TÍTULO 
+var geo3= new TextGeometry('Polar Express', {
+    font: font1,
+    size: 1,
+    height: 0.3,
+});
+geo3.center();
+
+var text3=new THREE.Mesh(geo3,mat1);
+scene.add(text3);
+text3.position.set(19,-0.9,7.5);
+
+//----PARTÍCULAS DE NIEVE----
+
+//  partículas 
+const particleCount3 = 300; 
+const particlesGeometry3 = new THREE.BufferGeometry();
+const positions3 = [];
+const centerX3=18;
+const centerZ3= 0;
+
+for (let i = 0; i < particleCount3; i++) {
+    //const x = (Math.random() - 0.5) * 300; // ancho
+    const y = Math.random() * 3;     // altura
+    //const z = (Math.random() - 0.5) * 300;// profundidad
+    const randomRadius= Math.random() *8.5;
+    const x = centerX3+ randomRadius * Math.cos(randomRadius);
+    const z = centerZ3+ randomRadius * Math.sin(randomRadius);
+    positions3.push(x,y,z);
+    
+}
+
+particlesGeometry3.setAttribute('position', new THREE.Float32BufferAttribute(positions3, 3));
+
+// Material para que los puntos se vean como nieve
+const particlesMaterial3 = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.25,     // tamaño de cada punto
+    transparent: true
+});
+// Crear el sistema de partículas
+const particles3= new THREE.Points(particlesGeometry3, particlesMaterial3);
+scene.add(particles3);
+
+// Animación para que caigan como nieve
+function animateSnow3() {
+    const positions = particlesGeometry3.attributes.position.array;
+    for (let i = 0; i < positions.length; i += 3) {
+        //positions[i + 1] -= 0.7; // bajar en Y
+        positions[i + 1] -= .009; // bajar en Y
+        if (positions[i + 1] < 0) {
+            //positions[i + 1] = Math.random() * 50 + 10; // reiniciar arriba
+            positions[i + 1] = Math.random() * 5; // reiniciar arriba
+        }
+    }
+    particlesGeometry3.attributes.position.needsUpdate = true;
+}
+
+//-------------------------------FIN BOLA DE CRISTAL 3 "TRENECITO"----------------------------------------------------------------- 
+
+//🎰🎰Rendering y animación 
+function render (){ 
+    animateSnow1();
+     animateSnow2();
+     animateSnow3();
+renderer.render(scene, camera); 
+requestAnimationFrame(render); 
+} 
+renderer.setAnimationLoop( render ); 
+     
+</script>
+
+</body>
+</html>
+
+
+
